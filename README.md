@@ -111,3 +111,36 @@ https://mega.nz/file/AawWAJLa#3ta2qQT3T9do6JW9tEps3xEsadB25rMy_WA0LWLymJg
 ```
 iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/activation-check.ps1").Content
 ```
+```
+1. Requirements
+---------------
+Pendrive 1 — Rescuezilla bootable USB
+Pendrive 2 — OS backup storage
+64 GB, 128 GB or 256 GB, depending on your OS data size.
+8 GB or more for booting Rescuezilla.
+
+2. Create backup from the original laptop
+-------------------------------------------
+Download Rescuezilla ISO and create a bootable pendrive using Rufus.
+https://rescuezilla.com/?utm_source=chatgpt.com
+
+Step 1: Boot Rescuezilla and select Backup.
+Step 2: Select the laptop's internal SSD or HDD.
+Step 3: Select all partitions, including EFI and root.
+Step 4: Select your second pendrive as the backup destination.
+Step 5: Enter a backup name, such as Ubuntu-Master-OS, and start the backup.
+After completion, use the Verify option to check the backup image.
+
+3. Restore to another laptop
+------------------------------
+Connect both pendrives to the new laptop.
+1. Boot from the Rescuezilla pendrive.
+2. Select Restore.
+3. Select the pendrive containing the backup.
+4. Select Ubuntu-Master-OS.
+5. Select the new laptop's internal SSD.
+6. Select all partitions.
+7. Confirm and start restoration.
+8. Shut down and remove both pendrives.
+9. Start the laptop normally.
+```
