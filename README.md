@@ -111,6 +111,16 @@ https://mega.nz/file/AawWAJLa#3ta2qQT3T9do6JW9tEps3xEsadB25rMy_WA0LWLymJg
 ```
 iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/activation-check.ps1").Content
 ```
+### Remove MS365 (Run as Administrator)
+```
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Remove-M365Safely.ps1))) -Execute
+```
+
+### Clean OneDrive (Run as Administrator)
+```
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/clean-onedrive.ps1))) -Execute
+```
+
 ```
 1. Requirements
 ---------------
