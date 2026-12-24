@@ -11,26 +11,26 @@ Max
 iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/systeminfo.ps1").Content
 iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/systeminfo.ps1" -UseBasicParsing).Content
 ```
-### Clear Caches, Optimize Memory and Free DiskSpace
+### Clear Caches 
 ```
 irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Clear-Caches.ps1 | iex
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Clear-Caches.ps1))) -Preview -All
-
+```
+### Optimize Memory
+```
 irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Optimize-Memory.ps1 | iex
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Optimize-Memory.ps1))) -ClearClipboard
-
-irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Free-DiskSpace.ps1 | iex
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Clear-Caches.ps1))) -All
+```
+### Free DiskSpace
+```
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Free-DiskSpace.ps1))) -DiskCleanup -ComponentCleanup
 ```
 ### Activate Windows / Office
 ```
 irm https://get.activated.win | iex
 ```
-### Allow insecure guest logons 
+### Allow insecure guest logons (Powershell run as administrator)
 ```
-Powershell run as administrator
-
 Set-SmbClientConfiguration -EnableInsecureGuestLogons $true -Force
 Set-SmbClientConfiguration -RequireSecuritySignature $false -Force
 Set-SmbServerConfiguration -RequireSecuritySignature $false -Force
