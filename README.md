@@ -1,32 +1,29 @@
-# WindowsOpsLab 🐧
+# WindowsOpsLab 🪟
 
 A practical collection of **Windows scripts, commands, notes, troubleshooting guides, and hands-on labs** for system administration, networking, security, and automation.
 
 ## 🎯 Purpose
 
-**WindowsOpsLab** is a personal Windows operations knowledge base designed to document practical work with Linux systems.
+**WindowsOpsLab** is a personal Windows operations knowledge base designed to document practical work with Windows systems.
 
 It covers:
 
-* 🐧 [System administration](System%20administration/README.md)
-* 💻 Powershell scripting
-* 🌐 [Networking](Networking/README.md)
+* 🪟 [System administration](System%20administration/README.md)
+* 💻 PowerShell scripting
+* 🌐 Networking
 * 🔐 Windows security
-* 📦 [Software management](Package%20management/README.md)
-* ⚙️ System services & processes
-* 💾 Storage & filesystems
-* 👤 [Users & permissions](Users%20%26%20permissions/README.md)
-* 🔑 SSH & remote administration
+* 📦 [Software management](Software%20management/README.md)
+* ⚙️ Windows services & processes
+* 💾 Storage & NTFS
+* 👤 Users & permissions
 * 🔧 Troubleshooting
-* 🤖 Automation
-* 🧪 Practical labs
   
 
 ## ⚠️ Disclaimer
 
 The scripts and commands in this repository are intended for **learning, system administration, testing, and authorized environments**.
 
-Always understand what a script does before executing it, especially when running commands with `sudo` or modifying system/network configuration.
+Always understand what a script does before executing it, especially when running PowerShell as Administrator or changing the registry, services or network configuration.
 
 ## 📚 Philosophy
 
@@ -44,164 +41,59 @@ New commands, scripts, notes, troubleshooting solutions, and labs will be added 
 
 **WindowsOpsLab — Learn Windows. Build Systems. Automate Operations.**
 
+# PowerShell Scripts for Sys Admins
 
+### Allow insecure guest logons (Run as Administrator)
+> ⚠️ Weakens file-sharing security. Use only on a trusted network, for old NAS devices or shares that need it.
 
-
-
-
-# Powershell Scripts for Sys Admins
-### Powershell policy execution bypass
-```
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser 
-```
-### Check System Info
-```
-Min
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/sysinfo-min.ps1").Content
-Max
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/systeminfo.ps1").Content
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/systeminfo.ps1" -UseBasicParsing).Content
-```
-### Clear Caches 
-```
-irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Clear-Caches.ps1 | iex
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Clear-Caches.ps1))) -Preview -All
-```
-### Optimize Memory
-```
-irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Optimize-Memory.ps1 | iex
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Optimize-Memory.ps1))) -ClearClipboard
-```
-### Free DiskSpace
-```
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/main/scripts/Free-DiskSpace.ps1))) -DiskCleanup -ComponentCleanup
-```
-### Activate Windows / Office
-```
-irm https://get.activated.win | iex
-```
-### Allow insecure guest logons (Powershell run as administrator)
 ```
 Set-SmbClientConfiguration -EnableInsecureGuestLogons $true -Force
 Set-SmbClientConfiguration -RequireSecuritySignature $false -Force
 Set-SmbServerConfiguration -RequireSecuritySignature $false -Force
 ```
-### Install MS365
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-MS365.ps1").Content
-```
 
-### Install AnyDesk
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-AnyDesk.ps1").Content
-```
-
-### Install UltraViewer
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-UltraViewer.ps1").Content
-```
-
-### Install Rustdesk
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-RustDesk.ps1").Content
-```
-
-### Install TeamViewer
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-TeamViewer.ps1").Content
-```
-
-### Install Quick Heal Internet Security Essentials
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-QuickHeal.ps1").Content
-```
-
-### Install Google Chrome
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-Chrome.ps1").Content
-```
-
-### Install Brave
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-Brave.ps1").Content
-```
-
-### Install Firefox Browser
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-Firefox.ps1").Content
-```
-
-### Install Avast Free Antivirus
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-Avast.ps1").Content
-```
-
-### Install Termius
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Install-Termius.ps1").Content
-```
-
-### Download Adobe Acrobat Reader DC 2019 
-```
-https://mega.nz/file/0XxkwZza#wPUfE4lAoAsw9tn_0yvqgOwU2jVC8z0os91LP5-B3ks
-```
-
-### Download Anydesk 5.0.2 
-```
-https://mega.nz/file/cSgFDbQA#Tj_Z-kuCVlJ3gTnAgQzd6QAdBiPBAGi41r4y1bkhrvM
-```
-### Download Termius Horizontal Tabs
-```
-https://mega.nz/file/xL40mYzR#SqnzyOMaepm8yPozbZ0GFfBcJyDToxuoY7WxT0WJ9G4
-```
-### Download MS Office 2019
-```
-https://mega.nz/file/AawWAJLa#3ta2qQT3T9do6JW9tEps3xEsadB25rMy_WA0LWLymJg
-```
 ### Check Windows License
 ```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/activation-check.ps1").Content
+iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/System%20administration/Scripts/activation-check.ps1").Content
 ```
 ### Remove MS365 (Run as Administrator)
 ```
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/Remove-M365Safely.ps1))) -Execute
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/Software%20management/Configuration%20scripts/Remove-M365Safely.ps1))) -Execute
 ```
 
 ### Clean OneDrive (Run as Administrator)
+Makes changes immediately, after backing up the registry keys. There is no preview.
 ```
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/powershell-scripts/refs/heads/main/scripts/clean-onedrive.ps1))) -Execute
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/Software%20management/Configuration%20scripts/clean-onedrive.ps1)))
 ```
 
-```
-1. Requirements
----------------
-Pendrive 1 — Rescuezilla bootable USB
-Pendrive 2 — OS backup storage
-64 GB, 128 GB or 256 GB, depending on your OS data size.
-8 GB or more for booting Rescuezilla.
+### Back up and clone a Windows PC with Rescuezilla
 
-2. Create backup from the original laptop
--------------------------------------------
-Download Rescuezilla ISO and create a bootable pendrive using Rufus.
-https://rescuezilla.com/?utm_source=chatgpt.com
+**You need**
+* Pendrive 1: 8 GB or more, for the bootable Rescuezilla USB
+* Pendrive 2: 64 GB, 128 GB or 256 GB depending on your data size, for the backup
 
-Step 1: Boot Rescuezilla and select Backup.
-Step 2: Select the laptop's internal SSD or HDD.
-Step 3: Select all partitions, including EFI and root.
-Step 4: Select your second pendrive as the backup destination.
-Step 5: Enter a backup name, such as Ubuntu-Master-OS, and start the backup.
-After completion, use the Verify option to check the backup image.
+**Before you start**
+* If BitLocker or device encryption is on, save the recovery key, then turn encryption off and wait for decryption to finish. Check with `manage-bde -status`.
+* Turn off hibernation and Fast Startup: `powercfg /hibernate off`
+* Shut Windows down fully: `shutdown /s /t 0`
 
-3. Restore to another laptop
-------------------------------
-Connect both pendrives to the new laptop.
-1. Boot from the Rescuezilla pendrive.
-2. Select Restore.
-3. Select the pendrive containing the backup.
-4. Select Ubuntu-Master-OS.
-5. Select the new laptop's internal SSD.
-6. Select all partitions.
-7. Confirm and start restoration.
-8. Shut down and remove both pendrives.
-9. Start the laptop normally.
-```
+**Create the backup**
+1. Download the ISO from [rescuezilla.com](https://rescuezilla.com/) and write it to pendrive 1 with Rufus.
+2. Boot from pendrive 1 and select **Backup**.
+3. Select the internal SSD or HDD.
+4. Select all partitions, including EFI, Microsoft Reserved (if listed), Windows (C:) and Recovery.
+5. Select pendrive 2 as the destination.
+6. Name the backup, for example `Windows-Master-OS`, and start it.
+7. When it finishes, use **Verify** to check the image.
+
+**Restore to another PC**
+
+> ⚠️ This erases the target disk. Copy off anything you need first. The target disk should be the same size as the original or larger.
+
+1. Connect both pendrives and boot from pendrive 1.
+2. Select **Restore**, then the pendrive holding the backup, then `Windows-Master-OS`.
+3. Select the new PC's internal SSD and all partitions.
+4. Confirm and start the restore.
+5. Shut down, remove both pendrives and start the PC normally.
+6. Run Windows Update to get missing drivers, rename the PC, and check activation. A Windows licence may not carry over to different hardware.
