@@ -16,7 +16,7 @@ It covers:
 * ⚙️ Windows services & processes
 * 💾 Storage & NTFS
 * 👤 Users & permissions
-* 🔧 Troubleshooting
+* 🔧 [Troubleshooting](Software%20management/Troubleshooting/README.md)
   
 
 ## ⚠️ Disclaimer

@@ -3,12 +3,18 @@
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser 
 ```
 ### Check System Info
+Short report:
 ```
-Min
 iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/System%20administration/Scripts/sysinfo-min.ps1").Content
-Max
+```
+Full report:
+```
 iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/System%20administration/Scripts/systeminfo.ps1").Content
 iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/System%20administration/Scripts/systeminfo.ps1" -UseBasicParsing).Content
+```
+Detailed hardware profile:
+```
+irm https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/System%20administration/Scripts/check-system-info.ps1 | iex
 ```
 ### Check Windows License
 ```
@@ -28,6 +34,12 @@ irm https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/System%20adminis
 ### Free DiskSpace
 ```
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/System%20administration/Scripts/Free-DiskSpace.ps1))) -DiskCleanup -ComponentCleanup
+```
+### Optimize Windows (Run as Administrator)
+> ⚠️ No preview and no undo. It clears all event logs, empties the Recycle Bin, and disables Windows Search and TCP auto-tuning. Read the script first.
+
+```
+irm https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/System%20administration/Scripts/optimize-windows.ps1 | iex
 ```
 ### Activate Windows / Office
 ```
