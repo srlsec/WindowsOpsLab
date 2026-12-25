@@ -13,10 +13,12 @@ It covers:
 * 🌐 [Networking](Networking/README.md)
 * 🔐 Windows security
 * 📦 [Software management](Software%20management/README.md)
+  * 📥 [Installation](Software%20management/Installation/README.md)
+  * 🛠️ [Configuration](Software%20management/Configuration/README.md)
+  * 🔧 [Troubleshooting](Software%20management/Troubleshooting/README.md)
 * ⚙️ Windows services & processes
 * 💾 Storage & NTFS
 * 👤 Users & permissions
-* 🔧 [Troubleshooting](Software%20management/Troubleshooting/README.md)
   
 
 ## ⚠️ Disclaimer
