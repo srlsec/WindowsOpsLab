@@ -10,7 +10,7 @@ It covers:
 
 * 🪟 [System administration](System%20administration/README.md)
 * 💻 PowerShell scripting
-* 🌐 Networking
+* 🌐 [Networking](Networking/README.md)
 * 🔐 Windows security
 * 📦 [Software management](Software%20management/README.md)
 * ⚙️ Windows services & processes
@@ -42,15 +42,6 @@ New commands, scripts, notes, troubleshooting solutions, and labs will be added 
 **WindowsOpsLab — Learn Windows. Build Systems. Automate Operations.**
 
 # PowerShell Scripts for Sys Admins
-
-### Allow insecure guest logons (Run as Administrator)
-> ⚠️ Weakens file-sharing security. Use only on a trusted network, for old NAS devices or shares that need it.
-
-```
-Set-SmbClientConfiguration -EnableInsecureGuestLogons $true -Force
-Set-SmbClientConfiguration -RequireSecuritySignature $false -Force
-Set-SmbServerConfiguration -RequireSecuritySignature $false -Force
-```
 
 ### Check Windows License
 ```
