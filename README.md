@@ -41,19 +41,3 @@ New commands, scripts, notes, troubleshooting solutions, and labs will be added 
 
 **WindowsOpsLab — Learn Windows. Build Systems. Automate Operations.**
 
-# PowerShell Scripts for Sys Admins
-
-### Check Windows License
-```
-iex (iwr -Uri "https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/System%20administration/Scripts/activation-check.ps1").Content
-```
-### Remove MS365 (Run as Administrator)
-```
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/Software%20management/Configuration%20scripts/Remove-M365Safely.ps1))) -Execute
-```
-
-### Clean OneDrive (Run as Administrator)
-Makes changes immediately, after backing up the registry keys. There is no preview.
-```
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/srlsec/WindowsOpsLab/main/Software%20management/Configuration%20scripts/clean-onedrive.ps1)))
-```
