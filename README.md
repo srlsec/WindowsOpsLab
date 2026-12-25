@@ -4,38 +4,23 @@ A practical collection of **Windows scripts, commands, notes, troubleshooting gu
 
 ## 🎯 Purpose
 
-**WindowsOpsLab** is a personal Linux operations knowledge base designed to document practical work with Linux systems.
+**WindowsOpsLab** is a personal Windows operations knowledge base designed to document practical work with Linux systems.
 
 It covers:
 
 * 🐧 [System administration](System%20administration/README.md)
-* 💻 Bash & shell scripting
+* 💻 Powershell scripting
 * 🌐 [Networking](Networking/README.md)
-* 🔐 Linux security
-* 📦 [Package management](Package%20management/README.md)
+* 🔐 Windows security
+* 📦 [Software management](Package%20management/README.md)
 * ⚙️ System services & processes
 * 💾 Storage & filesystems
 * 👤 [Users & permissions](Users%20%26%20permissions/README.md)
 * 🔑 SSH & remote administration
-* 🐳 [Docker & containers](Package%20management/README.md#install-docker)
 * 🔧 Troubleshooting
 * 🤖 Automation
 * 🧪 Practical labs
   
-### Install Basic Tools
-```
-sudo apt install traceroute putty iputils-ping net-tools -y
-sudo apt install linssid -y 
-```
-
-### Run DWService
-```
-https://site009.dwservice.net/app/agent/4/installer/dwagent.sh
-
-Open downloads folder > right click to open terminal
-chmod +X dwagent.sh
-./dwagent.sh
-```
 
 ## ⚠️ Disclaimer
 
